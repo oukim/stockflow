@@ -1,0 +1,27 @@
+# Image de production : uniquement le code, les migrations et les scripts.
+# Jamais dans l'image : secrets locaux, photos, sauvegardes, tests, documentation, caches.
+.git
+.gitignore
+.env
+.env.*
+media/*
+!media/.gitkeep
+backups
+tests
+docs
+docker
+docker-compose*.yml
+Dockerfile
+.dockerignore
+requirements-dev.txt
+*.md
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+.venv
+venv

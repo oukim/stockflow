@@ -1,0 +1,34 @@
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 3px 9px; --icon-size: 12.5px;
+  --icon-stroke: 2;
+  border-radius: var(--radius-pill); font-size: 11px; font-weight: 600; white-space: nowrap;
+  background: var(--surface-hover); color: var(--text-nav); align-self: flex-start;
+}
+.dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--text-faint); }
+
+.pending { background: var(--status-pending-bg); color: var(--status-pending-fg); }
+.confirmed { background: var(--status-confirmed-bg); color: var(--status-confirmed-fg); }
+.delivered { background: var(--status-delivered-bg); color: var(--status-delivered-fg); }
+.cancelled { background: var(--status-cancelled-bg); color: var(--status-cancelled-fg); }
+.returned { background: var(--status-returned-bg); color: var(--status-returned-fg); }
+
+.dot.pending { background: var(--status-pending-dot); }
+.dot.confirmed { background: var(--status-confirmed-dot); }
+.dot.delivered { background: var(--status-delivered-dot); }
+.dot.cancelled { background: var(--status-cancelled-dot); }
+.dot.returned { background: var(--status-returned-dot); }
+
+.statusIcon { --icon-size: 16px; --icon-stroke: 2; background: none; }
+.statusIcon.pending { color: var(--status-pending-dot); }
+.statusIcon.confirmed { color: var(--status-confirmed-dot); }
+.statusIcon.delivered { color: var(--status-delivered-dot); }
+.statusIcon.cancelled { color: var(--status-cancelled-dot); }
+.statusIcon.returned { color: var(--status-returned-dot); }
+
+.accent { background: var(--accent-soft); color: var(--accent-hover); }
+.warning { background: var(--status-pending-bg); color: var(--status-pending-fg); }
+
+.stockout { background: var(--stock-out-bg); color: var(--stock-out-fg); }
+.stocklow { background: var(--stock-low-bg); color: var(--stock-low-fg); }
+.stockok { background: var(--stock-ok-bg); color: var(--stock-ok-fg); }
+.margin { background: var(--margin-pill-bg); color: var(--margin-text); font-family: var(--font-mono); font-weight: 500; }

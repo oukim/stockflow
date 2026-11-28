@@ -1,0 +1,136 @@
+.page { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 20px 22px; min-width: 0;
+}
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14.5px; font-weight: 600; }
+.h2 > svg { color: var(--accent); --icon-size: 17px; }
+.sub { margin: 0; font-size: 12px; color: var(--text-muted); }
+.countPill {
+  font-size: 11px; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--accent-soft);
+  color: var(--accent-hover); font-weight: 600;
+}
+.link { display: inline-flex; align-items: center; gap: 5px; border: none; background: transparent; font-size: 12.5px; color: var(--accent); cursor: pointer; font-weight: 500; padding: 0; }
+.link:hover { color: var(--accent-hover); }
+.empty { font-size: 12.5px; color: var(--text-muted); padding: 6px 0; }
+
+/* ---------- KPI ---------- */
+/* 4 KPI : une ligne sur PC, 2 × 2 sur tablette et téléphone (jamais de carte seule sur sa ligne) */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 17px 18px 15px; display: flex; flex-direction: column; gap: 9px;
+}
+.kpiHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.kpiIcon {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; margin: -4px -4px 0 0;
+  border-radius: 9px; background: var(--accent-soft); color: var(--accent); --icon-size: 17px;
+}
+.kpiLabel { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.kpiValue { font-family: var(--font-mono); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+.kpiFoot { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.delta {
+  display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px 3px 7px; --icon-size: 13px; --icon-stroke: 2.2; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.up { background: var(--status-delivered-bg); color: var(--status-delivered-fg); }
+.down { background: var(--status-cancelled-bg); color: var(--status-cancelled-fg); }
+.flat { background: var(--surface-hover); color: var(--text-nav); }
+.vs { font-size: 11.5px; color: var(--text-faint); }
+
+/* ---------- Grilles ---------- */
+.row1 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+/* Écart assumé avec la maquette : les alertes stock rejoignent la 2e ligne pour éviter une ligne à moitié vide. */
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; align-items: start; }
+.wide { grid-column: span 2; }
+@media (max-width: 1100px) { .wide { grid-column: auto; } }
+
+/* ---------- Revenu et marge par mois ---------- */
+.chartHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.chartTitle { margin: 0 0 3px; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--text-secondary); }
+.legendItem { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 9px; height: 9px; border-radius: 2px; }
+.revenue { background: var(--accent); }
+.marginBar { background: var(--margin); }
+.bars {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-items: end;
+  height: 200px; border-bottom: 1px solid var(--divider); padding-bottom: 8px;
+}
+.barCol { display: flex; flex-direction: column; align-items: center; gap: 8px; justify-content: flex-end; height: 100%; }
+.barValue { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); }
+.barPair { display: flex; align-items: flex-end; gap: 5px; justify-content: center; width: 100%; }
+/* 24 px comme la maquette, mais jamais plus que la moitié de la colonne (écrans étroits). */
+.bar { width: 24px; max-width: 45%; border-radius: 5px 5px 0 0; min-height: 2px; transition: height 200ms ease; }
+.months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.monthLabel { text-align: center; font-size: 11.5px; color: var(--text-muted); }
+.monthCurrent { color: var(--text); font-weight: 600; }
+
+/* ---------- Taux de confirmation ---------- */
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.rateRow { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.rate { font-family: var(--font-mono); font-size: 32px; font-weight: 500; }
+.split { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--surface-muted); }
+.splitLegend { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-secondary); }
+.note { margin: 0; padding-top: 12px; border-top: 1px solid var(--divider); font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ---------- Alertes stock ---------- */
+.list { display: flex; flex-direction: column; gap: 11px; }
+.alert {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 11px;
+  border: none; border-bottom: 1px solid var(--divider-soft); background: transparent; cursor: pointer; text-align: left; width: 100%;
+}
+.alert:hover .alertName { color: var(--accent); }
+.alertText { display: flex; flex-direction: column; min-width: 0; }
+.alertName { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Top produits ---------- */
+.top { display: flex; flex-direction: column; gap: 14px; }
+.topRow { display: flex; align-items: center; gap: 12px; }
+.rank { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); width: 14px; }
+.topMain { flex: 1; min-width: 0; }
+.topLine { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.topName { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topQty { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; }
+.track { height: 6px; border-radius: 4px; background: var(--divider-soft); }
+.fill { height: 6px; border-radius: 4px; background: var(--accent); }
+.topRevenue { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); min-width: 92px; text-align: right; }
+
+/* ---------- À confirmer ---------- */
+.pending { display: flex; flex-direction: column; gap: 8px; }
+.pendingRow {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--divider);
+  border-radius: 11px; cursor: pointer; background: transparent; text-align: left; width: 100%;
+}
+.pendingRow:hover { border-color: var(--accent); background: var(--surface-sidebar); }
+.pendingText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pendingName { font-size: 13px; font-weight: 500; }
+.pendingMeta { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pendingTotal { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+.loading { display: grid; place-items: center; padding: 60px; }
+
+@media (max-width: 520px) {
+  .bars, .months { gap: 6px; }
+  .barPair { gap: 3px; }
+  .barValue { font-size: 11px; }
+  .card { padding: 16px; }
+}
+
+/* ---------- Clients ---------- */
+.customerRow {
+  display: flex; align-items: center; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--divider-soft);
+}
+.customerRow:last-child { border-bottom: none; padding-bottom: 0; }
+.customerRow .alertText { flex: 1; }
+.phone { font-family: var(--font-mono); font-size: 11.5px; }
+.customerFigures { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; white-space: nowrap; }
+.topRevenueStrong { font-family: var(--font-mono); font-size: 13px; }
+
+/* Téléphone : 2 indicateurs par ligne */
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpiValue { font-size: 18px; overflow-wrap: anywhere; }
+  .kpiIcon { width: 26px; height: 26px; flex-basis: 26px; border-radius: 8px; --icon-size: 14px; }
+}

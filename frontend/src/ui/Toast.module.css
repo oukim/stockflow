@@ -1,0 +1,22 @@
+.stack {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  display: flex; flex-direction: column; gap: 8px; max-width: min(380px, calc(100vw - 40px));
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow-popover); font-size: 13px; line-height: 1.45;
+  animation: fadeIn 160ms ease;
+}
+.dot { width: 8px; height: 8px; flex: 0 0 8px; margin-top: 5px; border-radius: 50%; }
+.success .dot { background: var(--status-delivered-dot); }
+.error .dot { background: var(--status-cancelled-dot); }
+.info .dot { background: var(--accent); }
+.text { flex: 1; }
+.close { border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 0 2px; font-size: 12px; }
+.close:hover { color: var(--accent); }
+
+/* Téléphone : au-dessus de la barre d'onglets du bas, en pleine largeur */
+@media (max-width: 767px) {
+  .stack { left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); max-width: none; }
+}

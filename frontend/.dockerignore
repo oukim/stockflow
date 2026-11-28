@@ -1,0 +1,14 @@
+# Contexte de build de l'image web (deploy/caddy/Dockerfile) : seulement les sources.
+.git
+.gitignore
+node_modules
+dist
+.vite
+coverage
+.env
+.env.*
+*.log
+*.md
+.oxlintrc.json
+Dockerfile
+.dockerignore

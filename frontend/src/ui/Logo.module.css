@@ -1,0 +1,10 @@
+.mark {
+  width: 30px; height: 30px; flex: 0 0 30px; border-radius: var(--radius-logo);
+  background: var(--accent); color: #FFFFFF; display: grid; place-items: center;
+  font-weight: 600; font-size: 13px;
+}
+.avatar {
+  width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%;
+  background: var(--surface-muted); color: var(--text-avatar);
+  display: grid; place-items: center; font-size: 11.5px; font-weight: 600;
+}

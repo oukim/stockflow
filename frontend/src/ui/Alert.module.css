@@ -1,0 +1,9 @@
+.alert {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 10px 12px; border-radius: var(--radius-control); font-size: 12.5px; line-height: 1.45;
+}
+.icon { --icon-size: 16px; margin-top: 1px; }
+.text { flex: 1; min-width: 0; }
+.error { background: var(--status-cancelled-bg); color: var(--status-cancelled-fg); }
+.info { background: var(--status-pending-bg); color: var(--status-pending-fg); }
+.neutral { background: var(--surface-hover); color: var(--text-secondary); }

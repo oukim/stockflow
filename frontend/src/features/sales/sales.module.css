@@ -1,0 +1,68 @@
+.page { display: flex; flex-direction: column; gap: 16px; }
+/* 4 KPI : une ligne sur PC, 2 × 2 sur tablette et téléphone (jamais de carte seule sur sa ligne) */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Vendeur : une seule carte (« Ventes livrées ») — pas étirée sur toute la largeur */
+.kpis:has(> :only-child) { grid-template-columns: minmax(0, 280px); }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 7px;
+}
+.kpiLabel { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.kpiValue { font-family: var(--font-mono); font-size: 22px; font-weight: 500; }
+.kpiMargin { color: var(--margin-text); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.cardHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
+  border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.titles { display: flex; flex-direction: column; gap: 2px; }
+.title { margin: 0; font-size: 14.5px; font-weight: 600; }
+.since { font-size: 12px; color: var(--text-muted); }
+.chips { display: flex; gap: 7px; flex-wrap: wrap; }
+
+.scroll { overflow-x: auto; }
+.row {
+  display: grid; grid-template-columns: 0.9fr 1fr 1.5fr 2fr 0.6fr 0.9fr 0.9fr 1fr; gap: 12px; align-items: center;
+  padding: 12px 18px; border-bottom: 1px solid var(--divider-soft); min-width: 940px;
+}
+.row:hover:not(.head) { background: var(--surface-sidebar); }
+/* Gérant : colonne « Vendeur » après le produit */
+.withSeller { grid-template-columns: 0.9fr 1fr 1.5fr 2fr 1.3fr 0.6fr 0.9fr 0.9fr 1fr; min-width: 1060px; }
+.withSeller.noMargin { grid-template-columns: 0.9fr 1fr 1.5fr 2fr 1.3fr 0.6fr 0.9fr 1fr; min-width: 960px; }
+.head {
+  padding: 11px 18px; background: var(--surface-table-head); border-bottom: 1px solid var(--border);
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+}
+.date { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+.ref {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); border: none; background: transparent;
+  padding: 0; text-align: left; cursor: pointer;
+}
+.ref:hover { color: var(--accent); }
+.client { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product { display: flex; flex-direction: column; min-width: 0; }
+.productName { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.variant { font-size: 11.5px; color: var(--text-muted); }
+.num { font-family: var(--font-mono); font-size: 12.5px; text-align: right; }
+.amount { font-family: var(--font-mono); font-size: 13px; text-align: right; }
+.margin { font-family: var(--font-mono); font-size: 12.5px; text-align: right; color: var(--margin-text); }
+.seller { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sellerInitials {
+  width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; background: var(--surface-muted);
+  color: var(--text-avatar); display: grid; place-items: center; font-size: 10px; font-weight: 600;
+}
+.sellerName { font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); --icon-size: 14px; }
+.right { text-align: right; }
+.empty { padding: 28px 18px; text-align: center; font-size: 13px; color: var(--text-muted); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; font-size: 12.5px; color: var(--text-muted); }
+.pagerButtons { display: flex; gap: 8px; }
+.loading { display: grid; place-items: center; padding: 40px; }
+
+/* Téléphone : 2 indicateurs par ligne */
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpiValue { font-size: 18px; overflow-wrap: anywhere; }
+}

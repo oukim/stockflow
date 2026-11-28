@@ -1,0 +1,106 @@
+.page { display: flex; flex-direction: column; gap: 16px; }
+/* 4 KPI : une ligne sur PC, 2 × 2 sur tablette et téléphone (jamais de carte seule sur sa ligne) */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 7px;
+}
+.kpiLabel { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.kpiValue { font-family: var(--font-mono); font-size: 22px; font-weight: 500; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.cardHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
+  border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.titles { display: flex; flex-direction: column; gap: 2px; }
+.title { margin: 0; font-size: 14.5px; font-weight: 600; }
+.sub { font-size: 12px; color: var(--text-muted); }
+.headTools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.scroll { overflow-x: auto; }
+.row {
+  display: grid; grid-template-columns: 1.6fr 0.9fr 0.8fr 1fr 1fr 0.9fr 0.9fr; gap: 12px; align-items: center;
+  padding: 12px 18px; border-bottom: 1px solid var(--divider-soft); min-width: 780px;
+}
+.row:hover:not(.head) { background: var(--surface-sidebar); }
+.head {
+  padding: 11px 18px; background: var(--surface-table-head); border-bottom: 1px solid var(--border);
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+}
+.seller { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.sellerText { display: flex; flex-direction: column; min-width: 0; }
+.name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.username { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); }
+.num { font-family: var(--font-mono); font-size: 12.5px; text-align: right; }
+.rate { color: var(--margin-text); }
+.right { text-align: right; }
+.actions { display: flex; justify-content: flex-end; }
+.small {
+  display: inline-flex; align-items: center; gap: 5px; --icon-size: 13px;
+  padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border-input); background: var(--surface);
+  font-size: 11.5px; cursor: pointer;
+}
+.small:hover { border-color: var(--accent); color: var(--accent); }
+.active { background: var(--status-delivered-bg); color: var(--status-delivered-fg); }
+.suspended { background: var(--status-returned-bg); color: var(--status-returned-fg); }
+.pill {
+  display: inline-flex; align-items: center; justify-self: start; padding: 3px 9px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.empty { padding: 28px 18px; text-align: center; font-size: 13px; color: var(--text-muted); }
+
+/* ---------- Journal ---------- */
+.log { padding: 20px 22px; }
+.logTitle { margin: 0 0 16px; font-size: 14.5px; font-weight: 600; }
+.logList { display: flex; flex-direction: column; gap: 13px; margin: 0; padding: 0; list-style: none; }
+.logItem { display: flex; align-items: center; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid var(--divider-soft); }
+.dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--status-returned-dot); }
+.dotAccent { background: var(--accent); }
+.dotGreen { background: var(--status-delivered-dot); }
+.dotAmber { background: var(--status-pending-dot); }
+.dotRed { background: var(--status-cancelled-dot); }
+.logText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.logMessage { font-size: 13px; overflow-wrap: anywhere; }
+.logWho { font-size: 11.5px; color: var(--text-muted); }
+.logTime { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); white-space: nowrap; }
+.logMore { margin-top: 14px; display: flex; justify-content: center; }
+
+/* ---------- Modales ---------- */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+.rightsLabel { font-size: 12.5px; color: var(--text-secondary); }
+.rights { display: flex; flex-direction: column; gap: 9px; }
+.rightItem {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--divider);
+  border-radius: var(--radius-control); background: var(--surface); cursor: pointer; font-size: 13px;
+}
+.rightItem input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+.rightLabel { flex: 1; }
+.rightHint { font-size: 11.5px; color: var(--text-muted); }
+.sensitive { color: var(--status-pending-fg); }
+.statusRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.note { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.warn { margin: 0; font-size: 12px; color: var(--status-cancelled-fg); line-height: 1.5; }
+.resetBox {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px;
+  border: 1px dashed var(--border-input); border-radius: var(--radius-control); flex-wrap: wrap;
+}
+
+.secret {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.secretValue { font-family: var(--font-mono); font-size: 20px; font-weight: 500; letter-spacing: 0.04em; user-select: all; }
+.credentials { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; }
+.credKey { color: var(--text-muted); }
+.credVal { font-family: var(--font-mono); }
+
+/* Téléphone : 2 indicateurs par ligne */
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpiValue { font-size: 18px; overflow-wrap: anywhere; }
+}

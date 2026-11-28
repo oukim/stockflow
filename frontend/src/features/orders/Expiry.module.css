@@ -1,0 +1,4 @@
+.expiry { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); }
+.card { font-size: 11.5px; }
+.panel { font-size: 12.5px; line-height: 1.5; }
+.urgent { color: var(--status-cancelled-fg); font-weight: 600; }

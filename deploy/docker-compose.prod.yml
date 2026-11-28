@@ -1,0 +1,76 @@
+name: stockflow
+# Production : PostgreSQL + API + Caddy (HTTPS automatique). Guide complet : DEPLOIEMENT.md
+#
+#   cd deploy
+#   cp .env.production.example .env      # puis remplir DOMAIN, ACME_EMAIL, POSTGRES_PASSWORD, JWT_SECRET
+#   docker compose -f docker-compose.prod.yml up -d --build
+#   docker compose -f docker-compose.prod.yml exec api python -m scripts.create_manager
+#
+# « name: stockflow » fixe le nom du projet : volumes stockflow_pgdata, stockflow_media…
+# quel que soit le nom du dossier. Seul Caddy est exposé (80/443) ; la base et l'API restent sur
+# le réseau interne Docker.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-stockflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:-stockflow}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ../backend
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant dans .env}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-stockflow}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-stockflow}
+      CORS_ORIGINS: https://${DOMAIN:?DOMAIN manquant dans .env}
+      TIMEZONE: ${TIMEZONE:-Africa/Casablanca}
+      # X-Forwarded-For n'est cru que s'il vient du réseau Docker interne (donc de Caddy) :
+      # le limiteur de connexions voit l'IP du visiteur, et un visiteur ne peut pas en inventer une.
+      FORWARDED_ALLOW_IPS: 172.28.0.0/24
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+
+  caddy:
+    build:
+      context: ../frontend
+      dockerfile: ../deploy/caddy/Dockerfile
+      additional_contexts:
+        caddyconf: ./caddy
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL manquant dans .env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - caddy_data:/data        # certificats HTTPS : à conserver (limites de Let's Encrypt)
+      - caddy_config:/config
+    depends_on:
+      - api
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24   # réseau interne fixe, cité dans FORWARDED_ALLOW_IPS
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:

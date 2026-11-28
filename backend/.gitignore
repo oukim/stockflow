@@ -1,0 +1,11 @@
+# Secrets : jamais versionnés (seul .env.example l'est)
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+media/*
+!media/.gitkeep
+.venv/
+backups/

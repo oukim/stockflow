@@ -1,0 +1,53 @@
+# Serveur web de production : application React + relais vers l'API.
+# DOMAIN (ex. stockflow.example.com) et ACME_EMAIL viennent de deploy/.env (voir docker-compose.prod.yml).
+# Certificats HTTPS Let's Encrypt obtenus et renouvelés automatiquement pour DOMAIN et www.DOMAIN.
+
+{
+	# Adresse prévenue par Let's Encrypt en cas de problème de certificat
+	email {$ACME_EMAIL}
+	# Aucune directive « trusted_proxies » : Caddy est la porte d'entrée et ne croit aucun en-tête
+	# X-Forwarded-* venant d'Internet. Il transmet à l'API l'adresse réelle de la connexion.
+}
+
+# www.stockflow.example.com → stockflow.example.com (redirection permanente, chemin et paramètres conservés)
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Photos de téléphone non converties par le navigateur : jusqu'à 20 Mo (limite de l'API).
+	request_body {
+		max_size 25MB
+	}
+
+	# API, photos et test de vie : relayés vers le conteneur de l'API (jamais exposé directement).
+	@api path /api/* /media/* /health
+	handle @api {
+		reverse_proxy api:8000
+	}
+
+	# Application React : fichiers statiques, et index.html pour toutes les routes (/commandes, /produits/12…).
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Fichiers versionnés (nom avec empreinte) : cache long ; index.html : toujours revalidé.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	@html path / /index.html
+	header @html Cache-Control "no-cache"
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+}

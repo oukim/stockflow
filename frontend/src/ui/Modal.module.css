@@ -1,0 +1,53 @@
+.overlay {
+  position: fixed; inset: 0; background: rgba(33, 28, 22, 0.32);
+  display: grid; place-items: center; z-index: 30; padding: 24px;
+  animation: fadeIn 160ms ease;
+}
+.dialog {
+  width: 520px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 48px); display: flex; flex-direction: column;
+  background: var(--bg); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(33, 28, 22, 0.22);
+}
+.head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 22px; background: var(--surface-sidebar); border-bottom: 1px solid var(--border);
+}
+.titles { display: flex; flex-direction: column; gap: 2px; }
+.title { margin: 0; font-size: 16.5px; font-weight: 600; }
+.subtitle { font-size: 12px; color: var(--text-muted); }
+.close {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px;
+  border: 1px solid var(--border-input); background: var(--surface); color: var(--text-avatar); cursor: pointer;
+  --icon-size: 16px;
+}
+.close:hover { border-color: var(--accent); color: var(--accent); }
+.body { padding: 20px 22px; overflow: auto; }
+.footer {
+  display: flex; gap: 9px; justify-content: flex-end; padding: 14px 22px;
+  background: var(--surface-sidebar); border-top: 1px solid var(--border);
+}
+
+/* Téléphone : la modale devient un panneau ancré en bas (« bottom sheet »), pleine largeur. */
+@keyframes sheetIn { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  .overlay { padding: 0; place-items: end stretch; }
+  .dialog {
+    width: 100% !important; max-width: none; max-height: 92dvh; border-radius: 18px 18px 0 0;
+    animation: sheetIn 200ms ease;
+  }
+  .head, .body, .footer { padding-left: 16px; padding-right: 16px; }
+  .footer { flex-wrap: wrap; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .footer > * { flex: 1 1 auto; }
+}
+
+@media (pointer: coarse) {
+  .close { width: 40px; height: 40px; flex-basis: 40px; }
+}
+
+/* Faible hauteur (téléphone en paysage) : la modale occupe toute la hauteur disponible. */
+@media (max-height: 520px) {
+  .overlay { padding: 8px 16px; }
+  .dialog { max-height: calc(100dvh - 16px); }
+  .head { padding-top: 10px; padding-bottom: 10px; }
+  .footer { padding-top: 8px; padding-bottom: 8px; }
+}

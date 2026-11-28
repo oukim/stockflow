@@ -1,0 +1,71 @@
+/* Tokens de design — repris de la maquette « Stock & Ventes COD » (FRONTEND_HANDOFF.md §4). */
+:root {
+  /* Polices */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Fonds et surfaces */
+  --bg: #FAF6F0;
+  --bg-header: rgba(250, 246, 240, 0.92);
+  --surface: #FFFFFF;
+  --surface-sidebar: #FFFCF8;
+  --surface-input: #FFFCF8;
+  --surface-hover: #F4EDE3;
+  --surface-muted: #F1E7DA;
+  --surface-table-head: #FBF7F1;
+  /* Motif hachuré des vignettes sans photo */
+  --hatch: repeating-linear-gradient(135deg, #F4EDE3 0 6px, #EDE3D6 6px 12px);
+
+  /* Texte */
+  --text: #211C16;
+  --text-secondary: #5B5247;
+  --text-nav: #6B6154;
+  --text-avatar: #7A6D5D;
+  --text-muted: #948878;
+  --text-faint: #B3A697;
+
+  /* Bordures */
+  --border: #EADFD1;
+  --border-input: #E2D6C6;
+  --divider: #EFE7DB;
+  --divider-soft: #F4EDE3;
+
+  /* Accent terracotta */
+  --accent: #C2410C;
+  --accent-hover: #9A330A;
+  --accent-soft: #FBEBE1;
+  --accent-shadow: 0 2px 10px rgba(194, 65, 12, 0.10);
+  --margin: #D8BE90;
+  --margin-text: #7A5A1E;
+  --margin-pill-bg: #F7F0E3;
+  --dot-future: #D9C9B4;
+
+  /* Panneau sombre (écran de connexion) */
+  --ink: #211C16;
+  --ink-text: #F7F1E8;
+  --ink-muted: #BCAF9E;
+  --ink-faint: #8E8273;
+
+  /* Pastilles de statut de commande : fond / texte / point */
+  --status-pending-bg: #FDF3E7;   --status-pending-fg: #8A5A12;   --status-pending-dot: #D8A23A;
+  --status-confirmed-bg: #FBEBE1; --status-confirmed-fg: #9A330A; --status-confirmed-dot: #C2410C;
+  --status-delivered-bg: #E8F0EA; --status-delivered-fg: #2F6B4F; --status-delivered-dot: #3E8163;
+  --status-cancelled-bg: #F6ECEA; --status-cancelled-fg: #9C3527; --status-cancelled-dot: #B23A2A;
+  --status-returned-bg: #F2EEE8;  --status-returned-fg: #6B6154;  --status-returned-dot: #9C9083;
+
+  /* Pastilles de stock */
+  --stock-out-bg: #F6ECEA; --stock-out-fg: #9C3527;
+  --stock-low-bg: #FDF3E7; --stock-low-fg: #8A5A12;
+  --stock-ok-bg: #F1EAE0;  --stock-ok-fg: #6B6154;
+
+  /* Rayons */
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 20px;
+  --radius-logo: 9px;
+
+  /* Ombres */
+  --shadow-soft: 0 1px 2px rgba(33, 28, 22, 0.08);
+  --shadow-popover: 0 12px 32px rgba(33, 28, 22, 0.12);
+  --shadow-panel: -18px 0 44px rgba(33, 28, 22, 0.14);
+}

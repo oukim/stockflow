@@ -1,0 +1,39 @@
+# Secrets (only *.example tracked)
+.env
+.env.*
+!.env.example
+!.env.production.example
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-*.log*
+pnpm-debug.log*
+#
+# Archives, uploads, database dumps & backups
+*.zip
+backend/media/*
+!backend/media/.gitkeep
+*.dump
+*.sql.gz
+backups/
+# Local AI / editor settings
+.claude/
+CLAUDE.md
+.vscode/
+.idea/
+# OS
+.DS_Store
+Thumbs.db

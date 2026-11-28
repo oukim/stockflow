@@ -1,0 +1,112 @@
+.overlay {
+  position: fixed; inset: 0; background: rgba(33, 28, 22, 0.32); display: flex; justify-content: flex-end;
+  /* Au-dessus de la barre d'onglets du téléphone (25), sous les modales (30) */
+  z-index: 28; animation: fadeIn 160ms ease;
+}
+.backdrop { flex: 1; }
+.panel {
+  width: 460px; max-width: 92vw; background: var(--bg); height: 100vh; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-panel); animation: panelIn 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 22px;
+  border-bottom: 1px solid var(--border); background: var(--surface-sidebar);
+}
+.headText { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ref { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); }
+.title { margin: 0; font-size: 18px; font-weight: 600; }
+.headButtons { display: flex; gap: 6px; }
+.iconButton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; --icon-size: 15px;
+  height: 30px; min-width: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-input);
+  background: var(--surface); color: var(--text-avatar); cursor: pointer; font-size: 12.5px; line-height: 1;
+}
+.iconButton:hover { border-color: var(--accent); color: var(--accent); }
+
+.body { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 11px;
+}
+.cardLabel { display: flex; align-items: center; gap: 7px; --icon-size: 14px; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+.kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.k { color: var(--text-muted); flex: 0 0 auto; }
+.v { text-align: right; overflow-wrap: anywhere; }
+.phone { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); --icon-size: 14px; }
+.source { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; --icon-size: 15px; }
+
+.line { display: flex; align-items: center; gap: 12px; }
+.thumb { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 9px; background: var(--hatch); }
+.lineText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lineName { font-size: 13px; font-weight: 500; }
+.lineVariant { font-size: 11.5px; color: var(--text-muted); }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+.totals { border-top: 1px solid var(--divider-soft); padding-top: 11px; display: flex; flex-direction: column; gap: 7px; }
+.grand {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid var(--divider-soft); padding-top: 9px;
+}
+.grandLabel { font-size: 13px; font-weight: 600; }
+.grandValue { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+.margin { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--margin-text); }
+.expiry { background: var(--surface-hover); padding: 8px 10px; border-radius: 8px; }
+.cancelReason { font-size: 12.5px; color: var(--status-cancelled-fg); background: var(--status-cancelled-bg); padding: 8px 10px; border-radius: 8px; }
+
+.timeline { display: flex; flex-direction: column; }
+.event { display: flex; gap: 11px; }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; margin-top: 4px; background: var(--text-faint); }
+.railLine { width: 1px; flex: 1; background: var(--divider); min-height: 10px; }
+.event:last-child .railLine { visibility: hidden; }
+.eventText { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; min-width: 0; }
+.eventLabel { font-size: 12.5px; font-weight: 500; overflow-wrap: anywhere; }
+.eventTime { font-size: 11.5px; color: var(--text-muted); }
+
+.dotAccent { background: var(--accent); }
+.dotWarn { background: var(--status-pending-dot); }
+.dotFuture { background: var(--dot-future); }
+.dotpending { background: var(--status-pending-dot); }
+.dotconfirmed { background: var(--status-confirmed-dot); }
+.dotdelivered { background: var(--status-delivered-dot); }
+.dotcancelled { background: var(--status-cancelled-dot); }
+.dotreturned { background: var(--status-returned-dot); }
+
+.addRow { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--divider-soft); padding-top: 12px; }
+.addButton {
+  display: inline-flex; align-items: center; gap: 6px; --icon-size: 14px;
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-input); background: var(--surface);
+  font-size: 12px; color: var(--text-secondary); cursor: pointer;
+}
+.addButton:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.addButton[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.addButton:disabled { opacity: 0.6; cursor: default; }
+.addForm { display: flex; flex-direction: column; gap: 8px; }
+.addActions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.footer {
+  position: sticky; bottom: 0; background: var(--surface-sidebar); border-top: 1px solid var(--border);
+  padding: 14px 22px; display: flex; gap: 9px; flex-wrap: wrap;
+}
+.footer .grow { flex: 1; }
+.danger:hover:not(:disabled) { border-color: var(--status-cancelled-dot); color: var(--status-cancelled-dot); }
+.center { display: grid; place-items: center; padding: 60px 20px; }
+
+/* Suppression d'une commande saisie par erreur */
+.deleteButton { color: var(--text-muted); }
+.deleteButton:hover { border-color: var(--status-cancelled-dot); color: var(--status-cancelled-dot); }
+.deleteBody { display: flex; flex-direction: column; gap: 12px; }
+.deleteText { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+button.deleteConfirm { background: var(--status-cancelled-dot); }
+button.deleteConfirm:hover:not(:disabled) { background: var(--status-cancelled-fg); }
+
+@media (pointer: coarse) {
+  .iconButton { height: 40px; min-width: 40px; }
+}
+
+/* Téléphone : panneau en pleine largeur ; les boutons du bas restent au-dessus de la barre système */
+@media (max-width: 640px) {
+  .panel { width: 100%; max-width: none; }
+  .head { padding: calc(14px + env(safe-area-inset-top)) 16px 14px; }
+  .body { padding: 16px; }
+  .footer { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+}

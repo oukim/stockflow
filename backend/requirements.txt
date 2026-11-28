@@ -1,0 +1,15 @@
+# Dépendances de production (seules installées dans l'image Docker).
+# Tests et outils de développement : requirements-dev.txt
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32           # --forwarded-allow-ips accepte un réseau (CIDR)
+sqlalchemy>=2.0.30,<2.1
+psycopg[binary]>=3.2
+alembic>=1.13
+pydantic>=2.7,<3
+pydantic-settings>=2.3
+bcrypt>=4.1
+pyjwt>=2.8
+python-multipart>=0.0.9
+pillow>=10.3
+pillow-heif>=0.18                 # photos HEIC des iPhone
+tzdata>=2024.1                    # fuseaux horaires (Africa/Casablanca) dans l'image slim
