@@ -2,7 +2,7 @@
 
 **Stock and cash-on-delivery (COD) order management for small retail shops that sell through social media.**
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
+[![CI](https://github.com/oukim/stockflow/actions/workflows/ci.yml/badge.svg)](https://github.com/oukim/stockflow/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
 ## Overview
 
@@ -163,12 +163,22 @@ docker compose exec api pytest
 
 Frontend checks: `npm run typecheck` and `npm run lint`.
 
+### Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) runs on every push and pull request:
+- **Backend:**
+  - Applies the Alembic migrations to an empty PostgreSQL 16 database.
+  - Runs `alembic check` to fail if the models and migrations diverge. The tests build their schema with `create_all`, so on their own they would miss a forgotten migration.
+  - Runs the full pytest suite.
+- **Frontend:** type-check, lint and production build.
+
 ## Roadmap
 
 - [ ] Suppliers and restocking (purchase orders)
 - [ ] PDF invoices / delivery slips
 - [ ] Integration with delivery companies (shipment creation and tracking)
-- [ ] CI pipeline (tests, type checks and lint on every push)
+- [x] CI pipeline (migrations, tests, type checks, lint and build on every push)
+- [ ] Backend linting with Ruff in CI (the existing findings need cleaning up first)
 - [ ] Internationalisation (English UI alongside French)
 
 ## License
