@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (migrations + pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cod
+          POSTGRES_PASSWORD: cod
+          POSTGRES_DB: cod_stock_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cod -d cod_stock_test"
+          --health-interval 3s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgresql+psycopg://cod:cod@localhost:5432/cod_stock_test
+      TEST_DATABASE_URL: postgresql+psycopg://cod:cod@localhost:5432/cod_stock_test
+      MEDIA_DIR: /tmp/stockflow-test-media
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      # The test suite builds tables with SQLAlchemy's create_all, so it cannot notice a
+      # missing migration. These two steps check the migrations themselves on an empty database.
+      - name: Apply migrations to an empty database
+        run: alembic upgrade head
+
+      - name: Check models and migrations are in sync
+        run: alembic check
+
+      - name: Run tests
+        run: pytest -q
